@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Korean History Website for Hawai Students</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom styles for a cleaner, more academic look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+        }
+        .sidebar-item {
+            transition: all 0.2s ease;
+        }
+        .sidebar-item:hover {
+            background-color: #e5e7eb;
+        }
+        .sidebar-item.active {
+            /* 사이드바 활성화 색상은 Tailwind 오류 방지를 위해 고정된 blue-500으로 유지 */
+            background-color: #3b82f6; 
+            color: white;
+            border-left: 4px solid #1e40af;
+        }
+        .sidebar-item.active:hover {
+            background-color: #2563eb;
+        }
+        /* Style for content cards */
+        .content-card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        /* ⚠️ 참고: 동적 색상은 JavaScript에서 인라인 스타일로 처리됩니다. */
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-gray-800 text-white p-4 shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto flex items-center">
+            <i data-lucide="scroll" class="w-6 h-6 mr-3 text-yellow-300"></i>
+            <h1 class="text-xl font-bold">Korean History Explorer</h1>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 md:p-6 flex flex-col md:flex-row gap-6">
+
+        <nav id="sidebar" class="bg-white rounded-xl shadow-lg md:w-1/4 w-full p-2 h-fit md:sticky md:top-20">
+            <h2 class="text-lg font-semibold px-3 py-2 border-b mb-2 text-gray-700">Historical Periods</h2>
+            </nav>
+
+        <section id="content-area" class="md:w-3/4 w-full">
+            <div id="initial-message" class="bg-blue-100 text-blue-800 p-6 rounded-xl border border-blue-300 content-card">
+                <h2 class="text-2xl font-bold mb-3 flex items-center">
+                    <i data-lucide="sparkles" class="w-6 h-6 mr-2"></i>
+                    Welcome to the Explorer!
+                </h2>
+                <p>Select a historical period from the list on the left to view detailed information about its history, map, and cultural significance.</p>
+                <p class="mt-4 text-sm">All information is provided in English for Hawaiian students.</p>
+            </div>
+            </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-8 p-4 text-center text-sm">
+        <div class="max-w-7xl mx-auto">
+            <p>&copy; 2025 Korean History Explorer. Educational Project.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ====================================================================
+        // 1. 데이터 구조 (여기에 이미지 주소와 설명 내용을 채워주세요!)
+        // ====================================================================
+        const historyData = {
+            gojoseon: {
+                title: "Gojoseon (Ancient Joseon)",
+                dates: "c. 2333 BCE ~ 108 BCE",
+                icon: "anchor",
+                color: "purple", // 메인 색상 키
+                description: "Gojoseon was the first country to be established in Korean history. The country was founded in 2333 BC and collapsed in 108 BC, and was founded by a man named Dangun Wanggeom. The country, which has a history of about 2,000 years, was destroyed by the Han Dynasty of China. As it has vast territory and colorful culture, beautiful relics of this country are still handed down to this day. The image on the right is Dangun Wanggeom, who founded Gojoseon.",
+                map: "Placeholder map illustrating the assumed territory of Gojoseon in Northeast Asia.",
+                photo: "https://contents.history.go.kr/data/img/ta/ta_h71/img_041_01.jpg", // ⬅️ 여기에 상징 이미지 URL을 넣으세요.
+                map_img: "https://contents.history.go.kr/data/img/ta/ta_e71/ta_e71_0140_02.jpg" // ⬅️ 여기에 지도 이미지 URL을 넣으세요.
+            },
+            three_kingdoms: {
+                title: "Three Kingdoms Era",
+                dates: "57 BCE ~ 668 CE",
+                icon: "shield-half",
+                color: "red",
+                description: "The Three Kingdoms Period is the second-largest nation established in South Korea after Gojoseon, consisting of Goguryeo in what is now North Korea, Baekje in what is now South Korea's left region, Silla in what is now South Korea's right region, and Gaya. The map below is a century-by-century map of the Three Kingdoms period, showing how the territory changed according to the fourth, fifth, sixth, and seventh centuries. The Three Kingdoms period lasted about 600 years, and during that time, the Three Kingdoms formed various religious cultures such as Buddhism and Taoism, as well as their own unique cultures. Eventually, in the 7th century, Silla unified the three countries and formed Unified Silla. The image on the right is a Buddha statue from the Three Kingdoms Period, which shows the Buddhist culture of the Three Kingdoms.",
+                map: "Placeholder map showing the division of the peninsula among Goguryeo, Baekje, and Silla.",
+                photo: "https://www.heritage.go.kr/unisearch/images/national_treasure/thumb/2021092814584805.jpg",
+                map_img: "https://contents.history.go.kr/data/img/ta/ta_e52/ta_e52_0170_01.jpg"
+            },
+            goryeo: {
+                title: "Goryeo Dynasty",
+                dates: "918 ~ 1392",
+                icon: "crown",
+                color: "green",
+                description: "Goryeo was founded by a man named Wang Geon, who has a history of about 500 years since the fall of Unified Silla. Goryeo is a country that values Buddhism very much, so there are many Buddhist statues and temples that show Buddhist culture. Representatively, there is a temple called Gaecheonsa Temple in Nonsan. Gaecheonsa Temple is a temple that was built during the founding of the Goryeo Dynasty and has a history of about 1,000 years to this day. Goryeo is a country that has experienced a lot of immigrant invasions. There are about 30 large invasions alone, and the representative immigrants who invaded Goryeo include the Khitan, the Jurchens, and the Mongols. In particular, the Mongols invaded nine times in 40 years, making Goryeo a vassal state. Goryeo was especially famous for making good ceramics, so there are many pretty ceramics from the Goryeo period. The image on the right is a typical pottery from the Goryeo Dynasty.",
+                map: "Placeholder map showing the territory of the Goryeo Dynasty.",
+                photo: "https://www.heritage.go.kr/unisearch/images/national_treasure/thumb/2279118.jpg",
+                map_img: "https://contents.history.go.kr/data/img/ta/ta_e61/ta_e61_0160_02.jpg"
+            },
+            joseon: {
+                title: "Joseon Dynasty",
+                dates: "1392 ~ 1897",
+                icon: "building-2",
+                color: "blue",
+                description: "Joseon was founded by a man named Yi Seong-gye, who destroyed Goryeo. Joseon regarded etiquette as the highest morality because Confucianism was important. You can see how important this Confucian culture was if you look at the book Samganghaengsildo and Gukjo Oryeui. In Joseon, there was a king named King Sejong. The king made Korean texts, made books that taught farming methods, made Samgang Haengsildo, made watches, and many other achievements that were helpful to the people of Joseon. So King Sejong is almost godlike in Korea. To this day, Korea is still called the 'the land of etiquette in the East' because of this country called Joseon. The image on the right is a portrait of King Sejong.",
+                map: "Placeholder map illustrating the unified territory of the Joseon Dynasty.",
+                photo: "https://mblogthumb-phinf.pstatic.net/MjAyNTAxMjJfMTg4/MDAxNzM3NTQ1NzY1MDc0.Pgcv6JXSxrh1KHXVB2c2X5rJ8FHDrsvsQ5-35AWa0asg.urpL4d0Xau_DkMR-UDeFJT09h0whunwWcezTf9wawu0g.JPEG/image.JPEG?type=w800",
+                map_img: "https://contents.history.go.kr/data/img/ta/ta_e51/ta_e51_0310_04.jpg"
+            },
+            modern_era: {
+                title: "Korean Empire & Modern Era",
+                dates: "1897 ~ Present",
+                icon: "zap",
+                color: "yellow",
+                description: "In 1897, King Gojong of Joseon, who was suffering from Japanese interference, declared an imperial state called the 'Korean Empire' in order to escape from Japan and regain sovereignty. They fought against Japan by carrying out various modernization reforms, but eventually in 1910, when Japan forcibly signed a treaty, Joseon entered the Japanese colonial period. During this terrible 35-year period of Japanese occupation, several independence activists fought against Japan. Representative independence activists include Kim Gu, Yoon Bong-gil, Ahn Jung-geun, Yoo Gwan-soon, and Ahn Chang-ho. In addition, thanks to the fact that so many independence activists fought against Japan even by risking their lives, Korea gained independence in 1945. Even after independence, there were many threats such as the Korean War and dictatorship, but Korea was able to reach its current position after overcoming all these threats. The image on the right is the flag of the Korean Empire, the first Korean flag.",
+                map: "Placeholder map showing the division of the Korean Peninsula.",
+                photo: "https://contents.history.go.kr/data/img/ht/ht_003/ht_003_034.jpg",
+                map_img: "https://mblogthumb-phinf.pstatic.net/MjAyMzEyMDNfMzQg/MDAxNzAxNTcyNTU5NjAz.8MBZVkWTdEknojTohgMfSREtTxLxhyiLFs47sShs4C4g.6Q8ElSDl-RcbAfCAeegQ-CPh_0jJ5Kwld_Wwc1kJFQsg.JPEG.treeodong96/c0012979_483c1d1fcec4e.jpg?type=w800"
+            }
+        };
+
+        const sidebarElement = document.getElementById('sidebar');
+        const contentAreaElement = document.getElementById('content-area');
+
+        // ====================================================================
+        // 2. JavaScript 핵심 기능: 사이드바 및 콘텐츠 렌더링
+        // ====================================================================
+
+        // Tailwind 색상 키를 실제 HEX 코드로 매핑 (스타일 오류 해결)
+        function getColorHex(colorKey, shade = 700) {
+            const colors = {
+                purple: { 700: '#6d28d9', 500: '#8b5cf6', 300: '#c4b5fd' },
+                red: { 700: '#b91c1c', 500: '#ef4444', 300: '#fca5a5' },
+                green: { 700: '#047857', 500: '#10b981', 300: '#6ee7b7' },
+                blue: { 700: '#1d4ed8', 500: '#3b82f6', 300: '#93c5fd' },
+                yellow: { 700: '#d97706', 500: '#f59e0b', 300: '#fde047' }
+            };
+            // 쉐이드가 700이 아닌 다른 값이 필요하다면 이곳을 수정
+            return colors[colorKey] ? colors[colorKey][shade] : '#374151'; 
+        }
+
+        // 버튼 호버 효과를 위한 색상 밝기 조절 함수
+        function ColorLuminance(hex, lum) {
+            hex = String(hex).replace(/[^0-9a-f]/gi, '');
+            if (hex.length < 6) {
+                hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+            }
+            lum = lum || 0;
+            let rgb = "#", c, i;
+            for (i = 0; i < 3; i++) {
+                c = parseInt(hex.substr(i * 2, 2), 16);
+                c = Math.round(Math.min(Math.max(0, c + (c * lum)), 255)).toString(16);
+                rgb += ("00" + c).substr(c.length);
+            }
+            return rgb;
+        }
+
+        // 사이드바 렌더링
+        function renderSidebar() {
+            const list = document.createElement('ul');
+            list.className = "space-y-1";
+
+            Object.entries(historyData).forEach(([key, data]) => {
+                // 사이드바 아이콘 색상은 Tailwind 클래스로 처리 가능
+                const iconColor = getColorHex(data.color, 500); 
+
+                const item = document.createElement('li');
+                item.className = `sidebar-item cursor-pointer p-3 rounded-lg flex items-center font-medium text-gray-700`;
+                item.setAttribute('data-key', key);
+                item.innerHTML = `
+                    <i data-lucide="${data.icon}" class="w-5 h-5 mr-3" style="color: ${iconColor};"></i>
+                    <span>${data.title}</span>
+                `;
+                
+                item.addEventListener('click', () => {
+                    renderContent(key);
+                });
+                list.appendChild(item);
+            });
+            sidebarElement.appendChild(list);
+            
+            // Initialize Lucide icons
+            lucide.createIcons();
+        }
+
+        // 메인 콘텐츠 영역 렌더링 (색상 오류를 인라인 스타일로 해결)
+        function renderContent(periodKey) {
+            const data = historyData[periodKey];
+            if (!data) return;
+
+            // 1. 활성화 상태 업데이트
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active', 'text-white');
+                item.classList.add('text-gray-700');
+            });
+            const activeItem = document.querySelector(`.sidebar-item[data-key="${periodKey}"]`);
+            if (activeItem) {
+                activeItem.classList.add('active');
+                activeItem.classList.remove('text-gray-700');
+            }
+
+            // 2. 초기 메시지 숨기기
+            const initialMessage = document.getElementById('initial-message');
+            if (initialMessage) initialMessage.style.display = 'none';
+
+            // 3. 색상 계산 및 인라인 스타일 적용
+            const mainColor = getColorHex(data.color, 700);
+            const mainColor500 = getColorHex(data.color, 500);
+            const borderColor300 = getColorHex(data.color, 300);
+
+            // 4. 콘텐츠 HTML 생성
+            contentAreaElement.innerHTML = `
+                <div class="bg-white p-6 rounded-xl content-card border-t-4" style="border-top-color: ${mainColor500}">
+                    <h2 class="text-3xl font-extrabold mb-2" style="color: ${mainColor}">${data.title}</h2>
+                    <p class="text-gray-500 mb-6 font-mono text-sm">${data.dates}</p>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="order-2 md:order-1">
+                            <h3 class="text-xl font-semibold mb-3 flex items-center text-gray-800">
+                                <i data-lucide="info" class="w-5 h-5 mr-2" style="color: ${mainColor500}"></i>
+                                Summary
+                            </h3>
+                            <p class="text-gray-600 leading-relaxed">${data.description}</p>
+                        </div>
+
+                        <div class="order-1 md:order-2">
+                            <h3 class="text-xl font-semibold mb-3 flex items-center text-gray-800">
+                                <i data-lucide="image" class="w-5 h-5 mr-2" style="color: ${mainColor500}"></i>
+                                Symbolic Image
+                            </h3>
+                            <div class="rounded-lg overflow-hidden border border-gray-200">
+                                <img src="${data.photo}" alt="Image representing ${data.title}" 
+                                        class="w-full h-auto object-cover" 
+                                        onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/333333?text=Image+Not+Available'">
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2 p-1 bg-gray-50 rounded">${data.photo.includes('placehold.co') ? data.photo.split('?text=')[1].replace(/\+/g, ' ') : 'User Uploaded Image'}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold mb-3 flex items-center text-gray-800 border-t pt-4 mt-4">
+                            <i data-lucide="map" class="w-5 h-5 mr-2" style="color: ${mainColor500}"></i>
+                            Map Overview
+                        </h3>
+                        <div class="rounded-lg overflow-hidden border-2 p-4 bg-gray-50" style="border-color: ${borderColor300}">
+                            <img src="${data.map_img}" alt="Map of ${data.title}" 
+                                    class="w-full max-w-lg mx-auto h-auto object-contain rounded-md" 
+                                    onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/333333?text=Map+Not+Available'">
+                            <p class="text-center text-sm text-gray-500 mt-3">${data.map}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <button onclick="alert('Functionality to search external resources would be implemented here!')"
+                            class="text-white font-bold py-2 px-6 rounded-full transition duration-300 shadow-md hover:shadow-lg flex items-center justify-center mx-auto"
+                            style="background-color: ${mainColor500};"
+                            onmouseover="this.style.backgroundColor=ColorLuminance('${mainColor500}', -0.1)"
+                            onmouseout="this.style.backgroundColor='${mainColor500}'">
+                            <i data-lucide="search" class="w-4 h-4 mr-2"></i>
+                            Explore Further
+                        </button>
+                    </div>
+                </div>
+            `;
+            // Re-initialize Lucide icons for the new content
+            lucide.createIcons();
+            
+            // Scroll to top of content
+            contentAreaElement.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 초기 설정
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSidebar();
+            // Initialize Lucide icons for static elements (Header, Initial Message)
+            lucide.createIcons();
+        });
+
+        // Simple alert function to replace window.alert
+        function alert(message) {
+            const container = document.createElement('div');
+            container.className = "fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4";
+            container.innerHTML = `
+                <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full text-center">
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Notification</h3>
+                    <p class="text-gray-600 mb-4">${message}</p>
+                    <button class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition" 
+                            onclick="this.parentElement.parentElement.remove()">
+                        Close
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(container);
+        }
+
+    </script>
+</body>
+</html>
